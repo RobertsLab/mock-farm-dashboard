@@ -77,39 +77,35 @@ npm run preview
 
 ## Deploy to GitHub Pages
 
-This project is preconfigured for GitHub Pages via the
-[`gh-pages`](https://www.npmjs.com/package/gh-pages) package and the `base`
-path in [`vite.config.js`](vite.config.js).
+This repo is named `mock-farm-dashboard`, so the `base` path in
+[`vite.config.js`](vite.config.js) is `'/mock-farm-dashboard/'`. (If you fork or
+rename the repo, update `base` to `'/your-repo-name/'`.)
 
-1. **Create a repository named `shellfish-farm-dashboard`** on GitHub and push
-   this project to it. (If you use a different repository name, update `base` in
-   `vite.config.js` to `'/your-repo-name/'`.)
+### Recommended: automatic deploy via GitHub Actions
 
-   ```bash
-   git remote add origin https://github.com/<your-username>/shellfish-farm-dashboard.git
-   git push -u origin main
-   ```
+A workflow at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+builds the site and publishes it to GitHub Pages on every push to `main`.
 
-2. **Build and deploy** the `dist/` folder to the `gh-pages` branch:
-
-   ```bash
-   npm run build
-   npm run deploy
-   ```
-
-   `npm run deploy` runs `gh-pages -d dist`, which publishes the production
-   build to a branch named `gh-pages`. (You can add `"predeploy": "npm run
-   build"` to `package.json` so a single `npm run deploy` always rebuilds
-   first.)
-
-3. **Enable Pages:** in the GitHub repo, go to **Settings → Pages**, set the
-   source to the **`gh-pages` branch** (root), and save.
-
-4. Your dashboard will be live at:
+1. In the GitHub repo, go to **Settings → Pages** and set **Source** to
+   **GitHub Actions**.
+2. Push to `main` (or trigger the workflow manually from the **Actions** tab).
+3. The dashboard goes live at:
 
    ```
-   https://<your-username>.github.io/shellfish-farm-dashboard/
+   https://robertslab.github.io/mock-farm-dashboard/
    ```
+
+### Alternative: manual deploy with the `gh-pages` package
+
+You can also publish the built `dist/` folder to a `gh-pages` branch:
+
+```bash
+npm run build
+npm run deploy   # runs: gh-pages -d dist
+```
+
+Then set **Settings → Pages → Source** to the **`gh-pages` branch** (root).
+Use either the Actions workflow *or* this manual method, not both.
 
 ## Project structure
 

@@ -5,5 +5,5 @@ import react from '@vitejs/plugin-react'
 // assets resolve correctly when served from https://<user>.github.io/<repo>/
 export default defineConfig({
   plugins: [react()],
-  base: '/shellfish-farm-dashboard/',
+  base: '/mock-farm-dashboard/',
 })
